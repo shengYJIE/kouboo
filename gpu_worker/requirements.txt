@@ -1,3 +1,0 @@
-# GPU Worker dependencies - delegates to pyproject.toml
---extra-index-url https://download.pytorch.org/whl/cu130
-.
