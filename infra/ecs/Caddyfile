@@ -1,0 +1,74 @@
+# Kouboo API 反向代理配置
+
+{
+    # 全局选项
+    admin off
+    auto_https disable_redirects
+}
+
+# 默认 HTTP 服务（开发环境）
+:80 {
+    # CORS 配置
+    header {
+        Access-Control-Allow-Origin "*"
+        Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        Access-Control-Allow-Headers "Authorization, Content-Type, X-Request-ID"
+        Access-Control-Max-Age "86400"
+        -Server
+    }
+
+    # 处理 OPTIONS 请求
+    @options {
+        method OPTIONS
+    }
+    respond @options 204
+
+    # 健康检查
+    handle /health {
+        reverse_proxy backend:8000 {
+            health_uri /health
+            health_interval 30s
+            health_timeout 10s
+        }
+    }
+
+    # API 代理
+    handle /* {
+        reverse_proxy backend:8000 {
+            # 超时配置
+            transport http {
+                dial_timeout 10s
+                response_header_timeout 120s
+            }
+
+            # 请求头
+            header_up X-Real-IP {remote_host}
+            header_up X-Forwarded-For {remote_host}
+            header_up X-Forwarded-Proto {scheme}
+        }
+    }
+
+    # 日志
+    log {
+        output file /var/log/caddy/access.log {
+            roll_size 100mb
+            roll_keep 10
+        }
+        format json
+    }
+}
+
+# HTTPS 配置（生产环境）
+# 使用时取消注释并替换 your-domain.com
+# https://api.kouboo.your-domain.com {
+#     tls {
+#         protocols tls1.2 tls1.3
+#     }
+#
+#     # HSTS
+#     header {
+#         Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+#     }
+#
+#     import :80
+# }
