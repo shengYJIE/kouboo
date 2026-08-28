@@ -1,0 +1,37 @@
+# FastAPI 核心
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# 数据库
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.0
+
+# Redis
+redis==5.2.0
+
+# 认证与安全
+pyjwt==2.10.1
+passlib[argon2]==1.7.4
+argon2-cffi==23.1.0
+python-jose[cryptography]==3.3.0
+
+# 配置管理
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# S3/OSS
+boto3==1.43.62
+
+# HTTP 客户端
+httpx==0.28.1
+
+# 邮箱验证
+email-validator==2.2.0
+
+# 测试
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==7.1.0
