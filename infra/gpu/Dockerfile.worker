@@ -1,0 +1,63 @@
+# Kouboo GPU Worker 生产环境 Dockerfile
+FROM nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04
+
+WORKDIR /app
+
+# 安装系统依赖
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+    python3.11 \
+    python3-pip \
+    ffmpeg \
+    libsndfile1 \
+    curl \
+    git \
+    && rm -rf /var/lib/apt/lists/*
+
+# 设置 Python 别名
+RUN ln -s /usr/bin/python3.11 /usr/bin/python
+
+# 克隆并固定 CosyVoice 源码
+RUN git clone https://github.com/FunAudioLLM/CosyVoice.git /opt/CosyVoice && \
+    cd /opt/CosyVoice && \
+    git checkout --detach 074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc && \
+    git submodule update --init --recursive && \
+    test "$(git rev-parse HEAD)" = "074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc" || (echo "CosyVoice commit mismatch" && exit 1) && \
+    test "$(cd third_party/Matcha-TTS && git rev-parse HEAD)" = "dd9105b34bf2be2230f4aa1e4769fb586a3c824e" || (echo "Matcha-TTS commit mismatch" && exit 1)
+
+# 添加 CosyVoice 和 Matcha-TTS 到 PYTHONPATH
+ENV PYTHONPATH="/opt/CosyVoice:/opt/CosyVoice/third_party/Matcha-TTS:${PYTHONPATH}"
+
+# 复制依赖元数据文件
+COPY gpu_worker/pyproject.toml gpu_worker/requirements.txt gpu_worker/cosyvoice.lock.json ./
+
+# 复制 worker 包（requirements.txt 中 . 需要）
+COPY gpu_worker/worker/ ./worker/
+
+# 复制 backend render schemas（worker.media 需要）
+COPY backend/app/__init__.py ./app/__init__.py
+COPY backend/app/renders/ ./app/renders/
+COPY backend/app/projects/__init__.py ./app/projects/__init__.py
+COPY backend/app/projects/scene_schemas.py ./app/projects/scene_schemas.py
+
+# 复制 LstmSync 函数
+COPY moxing/lstmsync_func_onnx.py ./moxing/lstmsync_func_onnx.py
+
+# 安装 Python 依赖
+RUN python -m pip install --no-cache-dir -r requirements.txt
+
+# 复制运行时入口
+COPY gpu_worker/main.py ./
+
+# 创建非 root 用户
+RUN useradd -m -u 1000 worker && \
+    mkdir -p /tmp/worker /app/logs && \
+    chown -R worker:worker /app /tmp/worker
+
+USER worker
+
+# 健康检查端口
+EXPOSE 8001
+
+# 启动命令
+CMD ["python", "-m", "worker.runner"]

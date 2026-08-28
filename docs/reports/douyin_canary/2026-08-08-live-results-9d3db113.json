@@ -1,0 +1,314 @@
+{
+  "run_at": "2026-08-08T07:27:01.366224+00:00",
+  "threshold_percent": 98,
+  "summary": {
+    "denominator": 50,
+    "successes": 50,
+    "failures": 0,
+    "primary": 50,
+    "ytdlp": 0,
+    "success_rate": 100.0
+  },
+  "results": [
+    {
+      "video_id": "7651998025816050959",
+      "status": "success",
+      "channel": "primary",
+      "duration": 245.83
+    },
+    {
+      "video_id": "7645532646574968100",
+      "status": "success",
+      "channel": "primary",
+      "duration": 11.179
+    },
+    {
+      "video_id": "7645248723966053668",
+      "status": "success",
+      "channel": "primary",
+      "duration": 66.7
+    },
+    {
+      "video_id": "7645245241552817444",
+      "status": "success",
+      "channel": "primary",
+      "duration": 65.7
+    },
+    {
+      "video_id": "7645161267329617206",
+      "status": "success",
+      "channel": "primary",
+      "duration": 10.518
+    },
+    {
+      "video_id": "7645158977206029631",
+      "status": "success",
+      "channel": "primary",
+      "duration": 167.667
+    },
+    {
+      "video_id": "7644790499647261990",
+      "status": "success",
+      "channel": "primary",
+      "duration": 9.025
+    },
+    {
+      "video_id": "7644789064909999406",
+      "status": "success",
+      "channel": "primary",
+      "duration": 147.334
+    },
+    {
+      "video_id": "7637507783696387355",
+      "status": "success",
+      "channel": "primary",
+      "duration": 35.094
+    },
+    {
+      "video_id": "7630804615994379535",
+      "status": "success",
+      "channel": "primary",
+      "duration": 603.162
+    },
+    {
+      "video_id": "7623747658675437489",
+      "status": "success",
+      "channel": "primary",
+      "duration": 73.397
+    },
+    {
+      "video_id": "7623735760528608538",
+      "status": "success",
+      "channel": "primary",
+      "duration": 532.6
+    },
+    {
+      "video_id": "7623721497085222373",
+      "status": "success",
+      "channel": "primary",
+      "duration": 415.5
+    },
+    {
+      "video_id": "7623718405346142577",
+      "status": "success",
+      "channel": "primary",
+      "duration": 92.234
+    },
+    {
+      "video_id": "7623706567326353243",
+      "status": "success",
+      "channel": "primary",
+      "duration": 259.6
+    },
+    {
+      "video_id": "7623689760179812721",
+      "status": "success",
+      "channel": "primary",
+      "duration": 596.8
+    },
+    {
+      "video_id": "7623634222716108736",
+      "status": "success",
+      "channel": "primary",
+      "duration": 137.034
+    },
+    {
+      "video_id": "7623277500563897317",
+      "status": "success",
+      "channel": "primary",
+      "duration": 45.7
+    },
+    {
+      "video_id": "7623202966615689329",
+      "status": "success",
+      "channel": "primary",
+      "duration": 523.767
+    },
+    {
+      "video_id": "7623032468170001017",
+      "status": "success",
+      "channel": "primary",
+      "duration": 279.638
+    },
+    {
+      "video_id": "7622991720313575539",
+      "status": "success",
+      "channel": "primary",
+      "duration": 534.174
+    },
+    {
+      "video_id": "7622991713006587186",
+      "status": "success",
+      "channel": "primary",
+      "duration": 525.934
+    },
+    {
+      "video_id": "7622971494017433713",
+      "status": "success",
+      "channel": "primary",
+      "duration": 569.561
+    },
+    {
+      "video_id": "7622869495324970266",
+      "status": "success",
+      "channel": "primary",
+      "duration": 174.534
+    },
+    {
+      "video_id": "7622129158927247842",
+      "status": "success",
+      "channel": "primary",
+      "duration": 13.6
+    },
+    {
+      "video_id": "7621971383978937600",
+      "status": "success",
+      "channel": "primary",
+      "duration": 216.934
+    },
+    {
+      "video_id": "7615246740991511846",
+      "status": "success",
+      "channel": "primary",
+      "duration": 63.321
+    },
+    {
+      "video_id": "7604471631310035697",
+      "status": "success",
+      "channel": "primary",
+      "duration": 7.244
+    },
+    {
+      "video_id": "7597314852717120822",
+      "status": "success",
+      "channel": "primary",
+      "duration": 110.412
+    },
+    {
+      "video_id": "7597070775916563747",
+      "status": "success",
+      "channel": "primary",
+      "duration": 313.053
+    },
+    {
+      "video_id": "7597070669876104483",
+      "status": "success",
+      "channel": "primary",
+      "duration": 162.749
+    },
+    {
+      "video_id": "7596944375842622761",
+      "status": "success",
+      "channel": "primary",
+      "duration": 69.707
+    },
+    {
+      "video_id": "7596496938191654184",
+      "status": "success",
+      "channel": "primary",
+      "duration": 751.434
+    },
+    {
+      "video_id": "7595872615705644331",
+      "status": "success",
+      "channel": "primary",
+      "duration": 144.475
+    },
+    {
+      "video_id": "7595869478542511401",
+      "status": "success",
+      "channel": "primary",
+      "duration": 302.209
+    },
+    {
+      "video_id": "7595785227641834798",
+      "status": "success",
+      "channel": "primary",
+      "duration": 25.174
+    },
+    {
+      "video_id": "7595566632190217506",
+      "status": "success",
+      "channel": "primary",
+      "duration": 202.27
+    },
+    {
+      "video_id": "7595566422604909859",
+      "status": "success",
+      "channel": "primary",
+      "duration": 398.409
+    },
+    {
+      "video_id": "7595466241469320454",
+      "status": "success",
+      "channel": "primary",
+      "duration": 130.914
+    },
+    {
+      "video_id": "7595401761502874934",
+      "status": "success",
+      "channel": "primary",
+      "duration": 1290.011
+    },
+    {
+      "video_id": "7595400990887529734",
+      "status": "success",
+      "channel": "primary",
+      "duration": 1706.02
+    },
+    {
+      "video_id": "7595399468690771219",
+      "status": "success",
+      "channel": "primary",
+      "duration": 762.011
+    },
+    {
+      "video_id": "7595398317027183878",
+      "status": "success",
+      "channel": "primary",
+      "duration": 539.006
+    },
+    {
+      "video_id": "7595146453006306603",
+      "status": "success",
+      "channel": "primary",
+      "duration": 475.012
+    },
+    {
+      "video_id": "7595050536722763062",
+      "status": "success",
+      "channel": "primary",
+      "duration": 34.32
+    },
+    {
+      "video_id": "7595048232145702187",
+      "status": "success",
+      "channel": "primary",
+      "duration": 33.623
+    },
+    {
+      "video_id": "7594821967648247074",
+      "status": "success",
+      "channel": "primary",
+      "duration": 458.456
+    },
+    {
+      "video_id": "7594359338945367347",
+      "status": "success",
+      "channel": "primary",
+      "duration": 13.534
+    },
+    {
+      "video_id": "7593697124588539170",
+      "status": "success",
+      "channel": "primary",
+      "duration": 158.268
+    },
+    {
+      "video_id": "7593289560948296966",
+      "status": "success",
+      "channel": "primary",
+      "duration": 132.517
+    }
+  ]
+}
