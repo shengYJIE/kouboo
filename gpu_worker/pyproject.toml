@@ -1,0 +1,50 @@
+[project]
+name = "kouboo-gpu-worker"
+version = "0.0.0"
+requires-python = "==3.11.*"
+dependencies = [
+    "httpx>=0.27.0",
+    "numpy==2.2.6",
+    "opencv-python-headless==4.12.0.88",
+    "boto3>=1.43.0",
+    "torch==2.12.1",
+    "torchcodec==0.15.0",
+    "transformers==4.51.3",
+    "tokenizers==0.21.4",
+    "openai-whisper==20250625",
+    "torchaudio @ https://download.pytorch.org/whl/cu130/torchaudio-2.11.0%2Bcu130-cp311-cp311-manylinux_2_28_x86_64.whl#sha256=f6e1e3ab31abfa81f5c8801a0eab769d5308514dc644bb39dcf0a9057f364f16",
+    "onnxruntime-gpu==1.27.0",
+    "conformer==0.3.2",
+    "diffusers==0.29.0",
+    "einops==0.8.0",
+    "HyperPyYAML==1.2.3",
+    "inflect==7.3.1",
+    "librosa==0.10.2",
+    "modelscope==1.20.0",
+    "omegaconf==2.3.0",
+    "regex==2024.11.6",
+    "scipy==1.15.1",
+    "soundfile==0.12.1",
+    "tqdm==4.67.1",
+    "wetext==0.0.4",
+    "hydra-core==1.3.2",
+    "lightning==2.2.4",
+    "rich==13.7.1",
+    "gdown==5.1.0",
+    "wget==3.2",
+    "matplotlib==3.11.1",
+    "x-transformers==2.11.24",
+    "pyarrow==18.1.0",
+    "pyworld==0.3.4",
+]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "real_model: requires GPU hardware, real model weights, and real media fixtures",
+]
